@@ -12,9 +12,9 @@ To get the first feel, look into [Starting FORTH](http://www.forth.com/starting-
 
 ### appalling nonstandardity
 
-ANS'Forth diy. Really, did you anytime hear about some software system written in Forth and still in use today? Standardization is good for efforts reuse, but it did not help Forth survive. And inside-outed IF was not engraved on stone tablets given as by the Godly Chuck. _The root idea of FORTH was simplicity+flexibility._ Chuck Moore itself jumped out into something alien-given like Color Forth...colorblinds were bewildered.
+ANS'Forth diy. Really, did you anytime see (not hear) about some software system written in Forth and still in use today? Standardization is good for efforts reuse, but it did not help Forth survive. And inside-outed IF was not engraved on stone tablets given as by the Godly Chuck. _The root idea of FORTH was simplicity+flexibility._ Chuck Moore itself jumped out into something alien-given like Color Forth...colorblinds were bewildered.
 
-Dialects are bad for developers teams, it exfoliates community. Oops, did you ever hear, are they exist, these teams?! Keep free if you can control it.
+Dialects are bad for developers teams, it exfoliates community. Oops, are they exist, these teams?! Keep free if you can control it.
 
 ## FVM: oFORTH Virtual Machine
 
