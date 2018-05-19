@@ -10,3 +10,7 @@ Other elements like:
 * [[compiler]]
 
 can be considered as part of FVM, but we'll describe them in separate sections.
+
+## There is no memory
+
+**Be noted: our VM model does not have any memory** image as classical FORTH. As we targeted on [[object system]] implementation, we can avoid one of most annoying FORTH problem: writing on random addresses popped from the stack. Every time you make an error in classical FORTH and use a random address with words like `!` or `CMOVE`, your system crashes (in a best case) or invisible do some unpredictable things.
