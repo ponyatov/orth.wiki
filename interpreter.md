@@ -1,0 +1,8 @@
+# Interpreter
+is a component let us
+* pass commands to the system
+* define new actions via existing ones
+
+Don't mess interpreter and [[compiler]] as antipodes. By the fact, **all modern interpreter languages included compiler** as part of runtime system (into bytecode or machine code via JIT). And differentiate (script) language interpreter and [[bytecode interpreter]] if you will go to low-level implementation in C++ or via LLVM.
+
+**Interpreter** in common is a component that **executes** some _process description data structure_ **by software** manner. This data structure can be a program written in high-level language down to machine code of real processor (as an example x86 code can be slow interpreted by software). But it can be another process description in form of a directed graph, data flow diagram, or other computation model specification.
