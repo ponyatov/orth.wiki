@@ -16,5 +16,5 @@ ANS'Forth diy. Really, did you anytime see (not hear) about some software system
 
 Dialects are bad for developers teams, it exfoliates community. Oops, are they exist, these teams?! Keep free if you can control it.
 
-## FVM: oFORTH Virtual Machine
+## [[FVM]]: oFORTH Virtual Machine
 
