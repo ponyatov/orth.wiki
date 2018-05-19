@@ -12,8 +12,18 @@ And there is one thing was not understood by many many experimental and orthodox
 
 This tiny demo is about implementing tiny [[FORTH]]-inspired script language system for [[metaprogramming]]. The idea is about making some ultra high-level system lets 
 * to describe templates of software design in generic terms, objects, algorithm specifications, 
-* and generate source code for wide range of target mainstream languages and runtime environments (OSes, frameworks, platroms,..)
+* and generate source code for a wide range of target mainstream languages and runtime environments (OSes, frameworks, platforms,..)
 * finally, the proof of concept is a _metacircular description of metasystem_ itself allows to bootstrap in portable and transparent way
 
 The base for the bootstrap process is tiny virtual machine written in Python. It is minimalistic for porting simplicity, and these Wiki pages describe most parts of it to let you reimplement it yourself in a way you want.
 I purposely removed many of the complicated things described in the [larger project](http://ponyatov.github.io/o/) to highlight a few key elements, and do not overload the implementation with details.
+
+### [[Installation]]
+
+We will follow some tiny steps in just a light smears, you can select details and go deeper as you want:
+
+1. [[FORTH]]-like script interpreter
+1. [[GUI]] to make a system more friendly
+1. [[Persistent image storage]] to let you save your progress between work sessions
+
+
