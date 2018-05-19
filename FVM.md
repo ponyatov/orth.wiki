@@ -9,4 +9,4 @@ Other elements like:
 * [[compiler]] and 
 * [[interpreter]]
 
-can be can be considered as part of FVM, but we'll describe them in separate sections.
+can be considered as part of FVM, but we'll describe them in separate sections.
