@@ -55,10 +55,10 @@ quit = file.Append(wx.ID_EXIT,'&Quit')
 debug = wx.Menu() ; menubar.Append(debug,'&Debug')
 
 ## debug/stack
-stack = debug.Append(wx.ID_ANY,'&Stack',kind=wx.ITEM_CHECK)
+stack = debug.Append(wx.ID_ANY,'&Stack\tF9',kind=wx.ITEM_CHECK)
 
 ## debug/words
-words = debug.Append(wx.ID_ANY,'&Words',kind=wx.ITEM_CHECK)
+words = debug.Append(wx.ID_ANY,'&Words\tF8',kind=wx.ITEM_CHECK)
 
 ## help submenu
 help = wx.Menu() ; menubar.Append(help,'&Help')
