@@ -70,3 +70,11 @@ about = help.Append(wx.ID_ABOUT,'&About\tF1')
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/file.png)
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/debug.png)
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/about.png)
+
+The menu was defined, but we need to add actions will be activated by menu item selection:
+```python
+## file/quit
+quit = file.Append(wx.ID_EXIT,'&Quit')
+main.Bind(wx.EVT_MENU,lambda e:main.Close(),quit)
+```
+Here we bind menu event to the `main` window produced by `quit` menu item. We need only one method call to finish application, so we use lambda hint let us not to define callback function to process an event.
