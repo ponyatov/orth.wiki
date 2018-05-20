@@ -78,3 +78,20 @@ quit = file.Append(wx.ID_EXIT,'&Quit')
 main.Bind(wx.EVT_MENU,lambda e:main.Close(),quit)
 ```
 Here we bind menu event to the `main` window produced by `quit` menu item. We need only one method call to finish application, so we use lambda hint let us not to define callback function to process an event.
+
+```python
+## help/about
+about = help.Append(wx.ID_ABOUT,'&About\tF1')
+## about event callback
+def onAbout(event):
+    AboutFile = open('README.md')
+    # we need only first 8 lines
+    info = AboutFile.readlines()[:8]
+    # functional hint to convert list to string
+    info = reduce(lambda a,b:a+b,info)
+    AboutFile.close()
+    # display (modal) message box
+    wx.MessageBox(info)
+main.Bind(wx.EVT_MENU,onAbout,about)
+```
+![](https://github.com/ponyatov/orth/blob/master/doc/img/aboutmsg.png)
