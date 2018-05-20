@@ -11,6 +11,7 @@ and the queue will be used by GUI to send commands to an interpreter
 ```python
 import Queue
 ```
+### wxPython application
 Construct wxPython application
 ```python
 app = wx.App()
@@ -19,6 +20,7 @@ and start GUI event processing loop
 ```python
 app.MainLoop()
 ```
+### main window
 Run,.. and nothing happens: to run GUI we need at least one active window (wxFrame):
 ```python
 main = wx.Frame(None,title=str(sys.argv))
@@ -27,3 +29,44 @@ main.Show()
 `wxFrame` constructor parameters:
 * parent window `= None`
 * window `title` set to list of command parameters which was used to run system
+
+![](https://github.com/ponyatov/orth/blob/master/doc/img/frame00.png)
+
+### menu
+
+Not so impressive, we need some more.
+
+Add menu let as save script text, and toggle debugging windows:
+
+```python
+## main window menu
+menubar = wx.MenuBar() ; main.SetMenuBar(menubar)
+
+## file submenu
+file = wx.Menu() ; menubar.Append(file,'&File')
+
+## file/save
+save = file.Append(wx.ID_SAVE,'&Save')
+
+## file/quit
+quit = file.Append(wx.ID_EXIT,'&Quit')
+
+## debug submenu
+debug = wx.Menu() ; menubar.Append(debug,'&Debug')
+
+## debug/stack
+stack = debug.Append(wx.ID_ANY,'&Stack',kind=wx.ITEM_CHECK)
+
+## debug/words
+words = debug.Append(wx.ID_ANY,'&Words',kind=wx.ITEM_CHECK)
+
+## help submenu
+help = wx.Menu() ; menubar.Append(help,'&Help')
+
+## help/about
+about = help.Append(wx.ID_ABOUT,'&About\tF1')
+```
+
+![](https://github.com/ponyatov/orth/blob/master/doc/img/file.png)
+![](https://github.com/ponyatov/orth/blob/master/doc/img/debug.png)
+![](https://github.com/ponyatov/orth/blob/master/doc/img/about.png)
