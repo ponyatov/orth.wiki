@@ -11,6 +11,6 @@ Don't mess interpreter and [[compiler]] as antipodes. By the fact, **all modern 
 
 The idea of FORTH interpreter is very simple:
 * it works in infty **interpreter loop**
-* selects groups of chars from [[source code stream]] delimited by spaces (including tabs and endlines),
-* treat given string as a word name, lookup it in [[vocabulary]] and
-* execute found object
+  * selects groups of chars from [[source code stream]] delimited by spaces (including tabs and endlines),
+  * treat given string as a word name, lookup it in [[vocabulary]] and
+  * execute found object
