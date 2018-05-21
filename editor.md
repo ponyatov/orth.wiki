@@ -32,3 +32,4 @@ def onSave(event):
     F.close()
 main.Bind(wx.EVT_MENU,onSave,save)
 ```
+![](https://github.com/ponyatov/orth/blob/master/doc/img/save.png)
