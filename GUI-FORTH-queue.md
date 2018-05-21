@@ -39,3 +39,5 @@ def onKey(event):
     else: event.Skip()
 editor.Bind(wx.EVT_CHAR,onKey)
 ```
+
+### [[syntax colorizer]]
