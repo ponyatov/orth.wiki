@@ -18,3 +18,17 @@ defaultScriptLoad()
 We will use window title to store file name to visibly bind window and script name.
 
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/editor.png)
+
+As you see `\ comments` not properly aligned, but if you try to edit and save, you got nothing.
+Here we need to expand editor menu to bind menu/hostkeys item to callback functions:
+```python
+## file/save
+save = file.Append(wx.ID_SAVE,'&Save')
+## file/save callback
+def onSave(event):
+    FileName = main.GetTitle()
+    F = open(FileName,'w')
+    F.write(editor.GetValue())
+    F.close()
+main.Bind(wx.EVT_MENU,onSave,save)
+```
