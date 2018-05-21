@@ -96,6 +96,4 @@ main.Bind(wx.EVT_MENU,onAbout,about)
 ```
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/aboutmsg.png)
 
-If you want you can implement full functional [[about]].
-
 ### next: [[editor]]
