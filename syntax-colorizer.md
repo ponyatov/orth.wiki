@@ -69,3 +69,5 @@ def onStyle(event):
             
 editor.Bind(wx.stc.EVT_STC_STYLENEEDED,onStyle)
 ```
+
+![](https://github.com/ponyatov/orth/blob/master/doc/img/colorizer.png)
