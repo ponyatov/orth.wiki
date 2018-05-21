@@ -28,3 +28,14 @@ interpreter.stop = True     # raise stop flag
 interpreter.join()          # wait until interpreter thread stops
 ```
 * add sending code to [[editor]]
+```python
+## key press callback
+def onKey(event):
+    char = event.GetKeyCode()   # char code
+    ctrl = event.CmdDown()      # Ctrl key
+    shift = event.ShiftDown()   # Shift key
+    if char == 13 and ( ctrl or shift ): # Ctrl-Enter
+        Q.put(editor.GetSelectedText())  # push FORTH request
+    else: event.Skip()
+editor.Bind(wx.EVT_CHAR,onKey)
+```
