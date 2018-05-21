@@ -91,7 +91,7 @@ def onAbout(event):
     info = reduce(lambda a,b:a+b,info)
     AboutFile.close()
     # display (modal) message box
-    wx.MessageBox(info)
+    wx.MessageBox(info,'About',wx.OK|wx.ICON_INFORMATION)
 main.Bind(wx.EVT_MENU,onAbout,about)
 ```
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/aboutmsg.png)
