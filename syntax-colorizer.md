@@ -29,3 +29,43 @@ def t_error(t): raise SyntaxError(t)
 lexer = lex.lex()
 ```
 * `wx.stc` styling.
+```python
+## get monospace font from system
+font = wx.Font(14, wx.FONTFAMILY_MODERN, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
+editor.StyleSetSpec(wx.stc.STC_STYLE_DEFAULT,
+                    "face:%s,size:%d" % (font.GetFaceName(), font.GetPointSize()))
+## default style
+style_DEFAULT = wx.stc.STC_STYLE_DEFAULT
+editor.StyleSetSpec(style_DEFAULT,'fore:#000000')
+## comment
+style_COMMENT = 1
+editor.StyleSetSpec(style_COMMENT,'fore:#0000FF,normal')
+## number
+style_NUMBER = 2
+editor.StyleSetSpec(style_NUMBER,'fore:#008800')
+## colon definition
+style_COMPILER = 3
+editor.StyleSetSpec(style_COMPILER,'fore:#FF0000,bold')
+
+## colorer callback
+def onStyle(event):
+    # feed lexer
+    text = editor.GetValue() ; lexer.input(text)
+    # restart styles
+#     editor.StartStyling(0,0xFF) ; editor.SetStyling(len(text),style_DEFAULT)
+    # process source code via coloring lexer
+    while True:
+        token = lexer.token()
+        if not token: break
+        editor.StartStyling(token.lexpos,0xFF)
+        if token.type == 'COMMENT':
+            editor.SetStyling(len(token.value),style_COMMENT)
+        elif token.type == 'NUMBER':
+            editor.SetStyling(len(token.value),style_NUMBER)
+        elif token.type == 'COMPILER':
+            editor.SetStyling(len(token.value),style_COMPILER)
+        else:
+            editor.SetStyling(0,0)
+            
+editor.Bind(wx.stc.EVT_STC_STYLENEEDED,onStyle)
+```
