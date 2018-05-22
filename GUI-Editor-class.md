@@ -71,3 +71,11 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
         self.statusbar = wx.StatusBar(self)
         self.SetStatusBar(self.statusbar)
 ```
+## editor
+```python
+    def __init__(self,parent=None,title=sys.argv[0]):
+        self.initEditor()
+    def initEditor(self):
+        ## script editor widget
+        self.editor = wx.stc.StyledTextCtrl(self)
+```
