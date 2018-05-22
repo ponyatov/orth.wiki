@@ -93,31 +93,5 @@ wnMain = Editor(filename = sys.argv[0]+'.src') ; wnMain.Show()
         FileName = main.GetTitle()
         F = open(FileName,'w') ; F.write(editor.GetValue()) ; F.close()
 ```
-### colorizer
-```python
-    def initEditor(self):
-        self.initColorizer()
-    ## init colorizer styles & lexer
-    def initColorizer(self):
-        ## get monospace font from system
-        self.font = wx.Font(14, wx.FONTFAMILY_MODERN,
-            wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
-        ## load default editor style
-        self.editor.StyleSetSpec(wx.stc.STC_STYLE_DEFAULT,
-            "face:%s,size:%d" % (
-                self.font.GetFaceName(), self.font.GetPointSize()))
+### [[syntax colorizer]]
 
-        # configure styles
-        ## default style
-        self.style_DEFAULT = wx.stc.STC_STYLE_DEFAULT
-        self.editor.StyleSetSpec(self.style_DEFAULT,'fore:#000000')
-        ## comment
-        self.style_COMMENT = 1
-        self.editor.StyleSetSpec(self.style_COMMENT,'fore:#0000FF,normal')
-        ## number
-        self.style_NUMBER = 2
-        self.editor.StyleSetSpec(self.style_NUMBER,'fore:#008800')
-        ## colon definition
-        self.style_COMPILER = 3
-        self.editor.StyleSetSpec(self.style_COMPILER,'fore:#FF0000,bold')
-```
