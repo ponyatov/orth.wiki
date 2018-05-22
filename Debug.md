@@ -38,3 +38,6 @@ def onWords(event):
 ## bind to debug/words menu
 main.Bind(wx.EVT_MENU,onWords,words)
 ```
+
+No we able to **toggle** debug windows via `F8`/`F9` but here we see big problem: we need to reimplement the whole GUI to inherit window design from main window: menu, syntax highlight, text editor, and key bindings. We'll do it in the
+## [[GUI editor class]]
