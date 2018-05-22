@@ -106,3 +106,24 @@ class Editor(wx.Frame):
         # bind colorizer event
         self.editor.Bind(wx.stc.EVT_STC_STYLENEEDED,self.onStyle)
 ```
+```python
+    ## colorizer  callback
+    def onStyle(self,event):
+        # feed lexer
+        text = self.editor.GetValue() ; lexer.input(text)
+        # restart styles
+        # editor.StartStyling(0,0xFF) ; editor.SetStyling(len(text),style_DEFAULT)
+        # process source code via coloring lexer
+        while True:
+            token = lexer.token()
+            if not token: break
+            self.editor.StartStyling(token.lexpos,0xFF)
+            if token.type == 'COMMENT':
+                self.editor.SetStyling(len(token.value),self.style_COMMENT)
+            elif token.type == 'NUMBER':
+                self.editor.SetStyling(len(token.value),self.style_NUMBER)
+            elif token.type == 'COMPILER':
+                self.editor.SetStyling(len(token.value),self.style_COMPILER)
+            else:
+                self.editor.SetStyling(0,0)
+```
