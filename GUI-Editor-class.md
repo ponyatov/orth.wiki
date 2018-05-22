@@ -95,3 +95,5 @@ wnMain = Editor(filename = sys.argv[0]+'.src') ; wnMain.Show()
 ```
 ### [[syntax colorizer]]
 
+### [[stack window]]
+### [[vocabulary window]]
