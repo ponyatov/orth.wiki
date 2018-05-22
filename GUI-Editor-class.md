@@ -107,3 +107,36 @@ class Editor(wx.Frame):
     def onQuit(self,event):
         wnStack.Close() ; wnWords.Close() ; wnMain.Close()
 ```
+
+### manual GUI (debug windows) update
+
+To allow debug window refresh we add special F12 `Update` command which will update GUI by hotkey.
+In the full-functional system, this [[Update]] will be bound to object network refresh and [[Garbage collection]].
+```python
+class Editor(wx.Frame):
+    def __init__(self,parent=None,filename=sys.argv[0]+'.src'):
+        # ... 
+        self.onUpdate(None) # must be last call
+    def initMenu(self):
+        ## debug/update
+        self.update = self.debug.Append(wx.ID_REFRESH,'&Update\tF12')
+        self.Bind(wx.EVT_MENU,self.onUpdate,self.update)
+    ## run update process (debug windows only)
+    def onUpdate(self,event):
+        if (wnStack.editor.IsShown()):
+            S = ''
+            for i in D: S += '%s\n'%i
+            wnStack.editor.SetValue(S)
+        if (wnWords.editor.IsShown()):
+            S = ''
+            for j in W: S += '%s = %s\n'%(j,W[j])
+            wnWords.editor.SetValue(S)
+    ## toggle stack window callback
+    def onStack(self,event):
+        if wnStack.IsShown():   wnStack.Hide()
+        else:                   wnStack.Show() ; self.onUpdate(event)
+    ## toggle vocabulary window callback
+    def onWords(self,event):
+        if wnWords.IsShown():   wnWords.Hide()
+        else:                   wnWords.Show() ; self.onUpdate(event)
+```
