@@ -9,5 +9,6 @@ class Editor(wx.Frame):
     def __init__(self,parent=None,title=sys.argv[0]):
         wx.Frame.__init__(self,parent,title=title)
 
-Editor().Show()
+## main window
+wnMain = Editor() ; wnMain.Show()
 ```
