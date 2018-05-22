@@ -1,23 +1,25 @@
-In [[Debug]] we see a big problem: we need to reimplement the whole GUI to inherit window design from main window: menu, syntax highlight, text editor, and key bindings.
+In [[Debug]] we see a big problem: we need to reimplement the whole GUI to inherit window design from the main window: menu, syntax highlight, text editor, and key bindings.
 
-The right way to do it is implement special [[Editor|GUI Editor class]] class will act as a simple text editor, which we can inherit to display and edit _any textual information_ also from FORTH code.
+The right way to do it to implement special [[Editor|GUI Editor class]] class will act as a simple text editor, which we can inherit to display and edit _any textual information_ also from FORTH code.
 
 ```python
 ## GUI Editor class
 class Editor(wx.Frame):
     ## define constructor parameters to default values specific for our app
-    def __init__(self,parent=None,title=sys.argv[0]):
-        wx.Frame.__init__(self,parent,title=title)
+    def __init__(self,parent=None,filename=sys.argv[0]+'.src'):
+        self.filename = filename
+        # use window title = file name to visually bind file/window
+        wx.Frame.__init__(self,parent,title=self.filename)
         # init...
 
 ## main window
-wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
+wnMain = Editor(filename = sys.argv[0]+'.src') ; wnMain.Show()
 ```
 
 ## menu
 
 ```python
-    def __init__(self,parent=None,title=sys.argv[0]):
+    def __init__(self,parent=None,filename=sys.argv[0]+'.src'):
         self.initMenu()
     ## init menu
     def initMenu(self):
@@ -64,7 +66,7 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
 ```
 ### statusbar
 ```python
-    def __init__(self,parent=None,title=sys.argv[0]):
+    def __init__(self,parent=None,filename=sys.argv[0]+'.src'):
         self.initStatusBar()
     ## init statusbar
     def initStatusBar(self):
@@ -73,7 +75,7 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
 ```
 ## editor
 ```python
-    def __init__(self,parent=None,title=sys.argv[0]):
+    def __init__(self,parent=None,filename=sys.argv[0]+'.src'):
         self.initEditor()
     def initEditor(self):
         ## script editor widget
