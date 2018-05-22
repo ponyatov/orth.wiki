@@ -17,3 +17,24 @@ In [[editor]] we need some visual tools for comfort work.
 In menu we already added `Debug` section with two toggleable elements:
 
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/debug.png)
+
+```python
+## stack dump window
+wnstack = wx.Frame(main,title=sys.argv[0]+'.stack')
+## toggle stack window callback
+def onStack(event):
+    if wnstack.IsShown():   wnstack.Hide()
+    else:                   wnstack.Show()
+## bind to debug/stack menu
+main.Bind(wx.EVT_MENU,onStack,stack)
+```
+```python
+## vocabulary dump window
+wnwords = wx.Frame(main,title=sys.argv[0]+'.words')
+## toggle vocabulary window callback
+def onWords(event):
+    if wnwords.IsShown():   wnwords.Hide()
+    else:                   wnwords.Show()
+## bind to debug/words menu
+main.Bind(wx.EVT_MENU,onWords,words)
+```
