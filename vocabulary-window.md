@@ -16,3 +16,6 @@ class Editor(wx.Frame):
         if wnWords.IsShown():   wnWords.Hide()
         else:                   wnWords.Show()
 ```
+
+[[Eclipse with ORTH]] screenshot
+
