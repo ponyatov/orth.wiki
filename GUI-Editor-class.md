@@ -140,3 +140,5 @@ class Editor(wx.Frame):
         if wnWords.IsShown():   wnWords.Hide()
         else:                   wnWords.Show() ; self.onUpdate(event)
 ```
+
+### [[Eclipse with ORTH]] sample screenshot
