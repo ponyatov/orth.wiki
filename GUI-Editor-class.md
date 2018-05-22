@@ -5,13 +5,40 @@ The right way to do it is implement special [[Editor|GUI Editor class]] class wi
 ```python
 ## GUI Editor class
 class Editor(wx.Frame):
-    ## define constructor paraameters to default values specific for out app
+    ## define constructor parameters to default values specific for our app
     def __init__(self,parent=None,title=sys.argv[0]):
         wx.Frame.__init__(self,parent,title=title)
-        self.menu()
-        self.editor()
-        self.statusbar()
+        # init...
 
 ## main window
 wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
+```
+
+## menu
+```python
+    def __init__(self,parent=None,title=sys.argv[0]):
+        self.initMenu()
+    ## init menu
+    def initMenu(self):
+        ## window menu
+        self.menubar = wx.MenuBar() ; self.SetMenuBar(self.menubar)
+        
+        ## file submenu
+        self.file = wx.Menu() ; self.menubar.Append(self.file,'&File')
+        ## file/save
+        self.save = self.file.Append(wx.ID_SAVE,'&Save')
+        ## file/quit
+        self.quit = self.file.Append(wx.ID_EXIT,'&Quit')
+        
+        ## debug submenu
+        self.debug = wx.Menu() ; self.menubar.Append(self.debug,'&Debug')
+        ## debug/stack
+        self.stack = self.debug.Append(wx.ID_ANY,'&Stack\tF9',kind=wx.ITEM_CHECK)
+        ## debug/words
+        self.words = self.debug.Append(wx.ID_ANY,'&Words\tF8',kind=wx.ITEM_CHECK)
+        
+        ## help submenu
+        self.help = wx.Menu() ; self.menubar.Append(self.help,'&Help')
+        ## help/about
+        self.about = self.help.Append(wx.ID_ABOUT,'&About\tF1')
 ```
