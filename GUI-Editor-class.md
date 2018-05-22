@@ -42,3 +42,21 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
         ## help/about
         self.about = self.help.Append(wx.ID_ABOUT,'&About\tF1')
 ```
+
+### about
+```python
+    def initMenu(self):
+        ## help/about
+        self.about = self.help.Append(wx.ID_ABOUT,'&About\tF1')
+        self.Bind(wx.EVT_MENU,self.onAbout,self.about)
+    ## about event callback
+    def onAbout(event):
+        AboutFile = open('README.md')
+        # we need only first 8 lines
+        info = AboutFile.readlines()[:8]
+        # functional hint to convert list to string
+        info = reduce(lambda a,b:a+b,info)
+        AboutFile.close()
+        # display (modal) message box
+        wx.MessageBox(info,'About',wx.OK|wx.ICON_INFORMATION)
+```
