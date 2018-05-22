@@ -10,5 +10,5 @@ class Editor(wx.Frame):
         wx.Frame.__init__(self,parent,title=title)
 
 ## main window
-wnMain = Editor() ; wnMain.Show()
+wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
 ```
