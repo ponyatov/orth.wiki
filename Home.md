@@ -18,6 +18,8 @@ This tiny demo is about implementing tiny [[FORTH]]-inspired script language sys
 The base for the bootstrap process is tiny virtual machine written in Python. It is minimalistic for porting simplicity, and these Wiki pages describe most parts of it to let you reimplement it yourself in a way you want.
 I purposely removed many of the complicated things described in the [larger project](http://ponyatov.github.io/o/) to highlight a few key elements, and do not overload the implementation with details.
 
+### [[Eclipse with ORTH]] sample screenshot
+
 ### [[Installation]]
 
 We will follow some tiny steps in just a light smears, you can select details and go deeper as you want:
