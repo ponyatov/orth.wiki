@@ -97,3 +97,13 @@ wnMain = Editor(filename = sys.argv[0]+'.src') ; wnMain.Show()
 
 ### [[stack window]]
 ### [[vocabulary window]]
+
+### Quit
+```python
+class Editor(wx.Frame):
+    def initMenu(self):
+        self.quit = self.file.Append(wx.ID_EXIT,'&Quit')
+        self.Bind(wx.EVT_MENU,self.onQuit,self.quit)
+    def onQuit(self,event):
+        wnStack.Close() ; wnWords.Close() ; wnMain.Close()
+```
