@@ -79,3 +79,15 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
         ## script editor widget
         self.editor = wx.stc.StyledTextCtrl(self)
 ```
+### save
+```python
+    def initMenu(self):
+        ## file/save
+        self.save = self.file.Append(wx.ID_SAVE,'&Save')
+        self.Bind(wx.EVT_MENU,self.onSave,self.save)
+    ## file/save callback
+    def onSave(event):
+        # use window title = file name to visually bind file/window
+        FileName = main.GetTitle()
+        F = open(FileName,'w') ; F.write(editor.GetValue()) ; F.close()
+```
