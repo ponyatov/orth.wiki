@@ -62,3 +62,12 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
         # display (modal) message box
         wx.MessageBox(info,'About',wx.OK|wx.ICON_INFORMATION)
 ```
+### statusbar
+```python
+    def __init__(self,parent=None,title=sys.argv[0]):
+        self.initStatusBar()
+    ## init statusbar
+    def initStatusBar(self):
+        self.statusbar = wx.StatusBar(self)
+        self.SetStatusBar(self.statusbar)
+```
