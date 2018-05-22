@@ -5,3 +5,9 @@ Here you can see assumed variant of ORTH system used in symbiosis with some embe
 * the whole run under GNU/Linux with [i3-wm](http://i3wm.org) tiling window manager
 
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/eclipse.png)
+
+## secondary display wanna looks like this
+
+The system should have powerful visualization and bindings with external tools and libraries to perform task-specific data (and [[knowledge|knowledge processing]]) processing:
+
+![](https://github.com/ponyatov/orth/blob/master/doc/img/workpad.png)
