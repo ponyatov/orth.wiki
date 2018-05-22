@@ -8,6 +8,9 @@ class Editor(wx.Frame):
     ## define constructor paraameters to default values specific for out app
     def __init__(self,parent=None,title=sys.argv[0]):
         wx.Frame.__init__(self,parent,title=title)
+        self.menu()
+        self.editor()
+        self.statusbar()
 
 ## main window
 wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
