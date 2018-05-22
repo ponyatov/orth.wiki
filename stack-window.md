@@ -16,3 +16,5 @@ class Editor(wx.Frame):
         if wnStack.IsShown():   wnStack.Hide()
         else:                   wnStack.Show()
 ```
+
+[[Eclipse with ORTH]] sample screenshot
