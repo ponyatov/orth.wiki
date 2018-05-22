@@ -73,3 +73,35 @@ editor.Bind(wx.stc.EVT_STC_STYLENEEDED,onStyle)
 ![](https://github.com/ponyatov/orth/blob/master/doc/img/colorizer.png)
 
 [[Debug]]
+
+# Variant of colorizer embedded into [[GUI Editor class]]
+
+```python
+    def initEditor(self):
+        self.initColorizer()
+    ## init colorizer styles & lexer
+    def initColorizer(self):
+        ## get monospace font from system
+        self.font = wx.Font(14, wx.FONTFAMILY_MODERN,
+            wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
+        ## load default editor style
+        self.editor.StyleSetSpec(wx.stc.STC_STYLE_DEFAULT,
+            "face:%s,size:%d" % (
+                self.font.GetFaceName(), self.font.GetPointSize()))
+
+        # configure styles
+        ## default style
+        self.style_DEFAULT = wx.stc.STC_STYLE_DEFAULT
+        self.editor.StyleSetSpec(self.style_DEFAULT,'fore:#000000')
+        ## comment
+        self.style_COMMENT = 1
+        self.editor.StyleSetSpec(self.style_COMMENT,'fore:#0000FF,normal')
+        ## number
+        self.style_NUMBER = 2
+        self.editor.StyleSetSpec(self.style_NUMBER,'fore:#008800')
+        ## colon definition
+        self.style_COMPILER = 3
+        self.editor.StyleSetSpec(self.style_COMPILER,'fore:#FF0000,bold')
+        # bind colorizer event
+        self.editor.Bind(wx.stc.EVT_STC_STYLENEEDED,self.onStyle)
+```
