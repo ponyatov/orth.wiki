@@ -15,6 +15,7 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
 ```
 
 ## menu
+
 ```python
     def __init__(self,parent=None,title=sys.argv[0]):
         self.initMenu()
@@ -44,6 +45,7 @@ wnMain = Editor(title = sys.argv[0]+'.src') ; wnMain.Show()
 ```
 
 ### about
+
 ```python
     def initMenu(self):
         ## help/about
