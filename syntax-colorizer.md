@@ -77,6 +77,7 @@ editor.Bind(wx.stc.EVT_STC_STYLENEEDED,onStyle)
 ### Variant of colorizer embedded into [[GUI Editor class]]
 
 ```python
+class Editor(wx.Frame):
     def initEditor(self):
         self.initColorizer()
     ## init colorizer styles & lexer
