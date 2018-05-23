@@ -14,3 +14,16 @@ The idea of FORTH interpreter is very simple:
   * selects groups of chars from [[source code stream]] delimited by spaces (including tabs and endlines),
   * treat given string as a word name, lookup it in [[vocabulary]] and
   * execute found object
+
+```python
+## interpreter
+def INTERPRET(PAD=''):
+```
+[[PAD|INTERPRET]] parameter contains `string` with source code must be processed.
+
+We will use single [[FORTH syntax parser]] shared between [[GUI]] and [[FORTH]] core:
+* minimize code
+* allow complex syntax extensions like infix math expressions with (parens) and operator priority
+* learn powerful [[PLY library]] you can use widely for text data formats processing
+
+If you prefer more classical [[WORD]] lexer implementation, you can do it using [[DFA]] or handcode it with `string` or [[regexp]] operations.
