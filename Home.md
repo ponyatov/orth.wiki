@@ -24,8 +24,8 @@ I purposely removed many of the complicated things described in the [larger proj
 
 We will follow some tiny steps in just a light smears, you can select details and go deeper as you want:
 
-1. [[FORTH]]-like script interpreter
 1. [[GUI]] to make a system more friendly
+1. [[FORTH]]-like script interpreter
 1. [[Persistent image storage]] to let you save your progress between work sessions
 
 
