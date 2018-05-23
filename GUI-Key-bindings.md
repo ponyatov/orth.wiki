@@ -1,3 +1,5 @@
+* `Ctrl+Enter` send **selected** text to interpreter
+
 ```python
 class Editor(wx.Frame):
     def initEditor(self):
