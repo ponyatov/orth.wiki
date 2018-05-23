@@ -143,4 +143,4 @@ class Editor(wx.Frame):
 
 ### [[Eclipse with ORTH]] sample screenshot
 
-### [[bind keys]]
+### [[GUI Key bindings]]
