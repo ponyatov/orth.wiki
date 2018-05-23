@@ -1,0 +1,2 @@
+Source code stream is a `string` parameter will be given to [[INTERPRET]] function contains source code.
+It a simplest variant, but in classical FORTH this data contains in special [[PAD]] memory area with automatically filling with system-dependent manner.
