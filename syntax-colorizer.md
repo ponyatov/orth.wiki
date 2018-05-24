@@ -107,8 +107,8 @@ class Editor(wx.Frame):
             self.editor.StartStyling(token.lexpos,0xFF)
             if token.type == 'COMMENT':
                 self.editor.SetStyling(len(token.value),self.style_COMMENT)
-            elif token.type == 'NUMBER':
-                self.editor.SetStyling(len(token.value),self.style_NUMBER)
+            elif token.type in ['NUMBER','INT','HEX','BIN']:
+                self.editor.SetStyling(token.length,self.style_NUMBER)
             elif token.type == 'COMPILER':
                 self.editor.SetStyling(len(token.value),self.style_COMPILER)
             else:
