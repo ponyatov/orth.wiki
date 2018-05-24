@@ -55,4 +55,10 @@ Many language syntaxes allow using any space and tab sequences to format source 
 t_ignore = ' \t\r'
 ```
 
+### comments
 
+Comments are an important thing not only for source code documenting, but also used to disable parts of source code. If you write some custom parser (for a batch run, without IDE support), you can drop comments the way you used for spaces, define special _ignore rule_:
+```python
+t_ignore_COMMENT = ...
+```
+But we can't do this because we must colorize comments in editor, so we need a rule that returns a token object with `token.lexpos` and `token.value` values we can use directly in Scintilla Styled Text widget to [[style begin and end of the comment|syntax colorizer]].
