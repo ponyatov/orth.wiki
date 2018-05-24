@@ -33,6 +33,8 @@ They differ with such property: _string-defined rules will be applied with an un
 
 Another goodness of **function-defined lexer rules**: they **can do any actions on rule activation**. If you need some light command language (without function definitions), you can implement it right in lexer rules only. In this case you limited with FORTH-like syntax and must use stack for data transfer. Or you can expand parser with `yacc` and do actions in grammar rules in the same way.
 
+### line counter (for error reporting and cursor jump in editor)
+
 As an example of function-defined rule we must implement line counting:
 ```python
 def t_newline(t):
@@ -44,4 +46,13 @@ def t_newline(t):
 * [[regexp]] rule must be defined in _function docstring_
 * `t.lexer` holds pointer to the whole lexer. _You can dynamically add user variables to lexer_ if you need to transfer data or hold some state between lexer rules (we'll use it for [[string parsing]]).
 * `t.lexer.lineno` predefined field contains current line number. PLY does not count lines automatically, so we need to do it ourselves in this rule.
-* `t.value` contains string was matched by the rule. In this case we'll get a `1+` number of end-of-lines, so in action we jast need to increment line counter by a `value` length
+* `t.value` contains string was matched by the rule. In this case we'll get a `1+` number of end-of-lines, so in action we just need to increment line counter by a `value` length
+
+### drop spaces
+
+Many language syntaxes allow using any space and tab sequences to format source code (Python is not the case). FORTH also treat any space chars including CR and LF just as a delimiter. We can define the special rule to drop them out:
+```python
+t_ignore = ' \t\r'
+```
+
+
