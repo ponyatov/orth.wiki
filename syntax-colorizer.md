@@ -4,8 +4,6 @@ Any programmers editor must have two minimal functions:
 
 We will do syntax coloring using [[ORTH syntax parser]] written with [[PLY library]].
 ```python
-## number
-t_NUMBER = r'[\+\-]?[0-9]+(\.[0-9]*)?([eE][\+\-]?[0-9]+)?'
 ## word name or undefined
 t_ANY = r'[a-zA-Z0-9_]+'
 ## compiler words
@@ -49,8 +47,8 @@ def onStyle(event):
         editor.StartStyling(token.lexpos,0xFF)
         if token.type == 'COMMENT':
             editor.SetStyling(len(token.value),style_COMMENT)
-        elif token.type == 'NUMBER':
-            editor.SetStyling(len(token.value),style_NUMBER)
+        elif token.type in ['NUMBER','INT','HEX','BIN']:
+            editor.SetStyling(token.length,self.style_NUMBER)
         elif token.type == 'COMPILER':
             editor.SetStyling(len(token.value),style_COMPILER)
         else:
