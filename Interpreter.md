@@ -1,4 +1,6 @@
-# Interpreter
+# `INTERPRET ( -- )`
+## Interpreter
+
 is a component let us
 * pass commands to the system
 * define new actions via existing ones
@@ -27,7 +29,6 @@ We will use single [[ORTH syntax parser]]. If you prefer more classical [[WORD]]
     lexer.input(PAD)    # feed source to lexer
 ```
 
-### `INTERPRET ( -- )`
 
 ```python
 def INTERPRET(PAD=''):
