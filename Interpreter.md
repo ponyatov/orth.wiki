@@ -22,3 +22,21 @@ def INTERPRET(PAD=''):
 [[PAD|INTERPRET]] parameter contains `string` with source code must be processed.
 
 We will use single [[ORTH syntax parser]]. If you prefer more classical [[WORD]] lexer implementation, you can do it using [[DFA]] or handcode it with `string` or [[regexp]] operations.
+
+```python
+    lexer.input(PAD)    # feed source to lexer
+```
+
+### `INTERPRET ( -- )`
+
+```python
+def INTERPRET(PAD=''):
+    lexer.input(PAD)        # feed source to lexer
+    while True:             # infty interpreter loop
+        if not WORD(): break# end of source
+        FIND()              # lookup in vocabulary
+        EXECUTE()           # execute found object
+    wnMain.onUpdate(None)   # update GUI (stack, vocabulary,..)
+W['INTERPRET'] = INTERPRET
+```
+
