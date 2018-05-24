@@ -15,6 +15,6 @@ So I choose some sort of FORTH-like language as it can be easily implemented in 
 * FORTH simplicity and [[concatenative programming language]] model
 * SmallTalk [[live object system]] with extra scalable [[message passing]] paradigm
 * maybe Erlang distributed [[actor model]]
-* knowledge database (KB) mixes Minsky frames, hypergraph database representation, and inference engine
-* dynabook-inspired documenting system lets to work with huge amount of tiny interlinked documentation elements
-* fuzzy search engine allows to lookup over KB and documentation by given search patterns
+* [[knowledge database]] (KB) mixes Minsky frames, hypergraph database representation, and inference engine
+* [[dynabook]]-inspired documenting system lets to work with huge amount of tiny interlinked documentation elements
+* [[fuzzy search engine]] allows to lookup over KB and documentation by given search patterns
