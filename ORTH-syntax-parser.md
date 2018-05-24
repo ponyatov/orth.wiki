@@ -61,4 +61,12 @@ Comments are an important thing not only for source code documenting, but also u
 ```python
 t_ignore_COMMENT = ...
 ```
-But we can't do this because we must colorize comments in editor, so we need a rule that returns a token object with `token.lexpos` and `token.value` values we can use directly in Scintilla Styled Text widget to [[style begin and end of the comment|syntax colorizer]].
+But we can't do this because we must colorize comments in editor, so we need a rule that returns a token object with `token.lexpos` and `token.value` values we can use directly in Scintilla Styled Text widget to [[style begin and end of the comment|syntax colorizer]]. So we declare rule as string, you PLY will return you ready to use token:
+```python
+## comment
+t_COMMENT = r'[\#\\].*\n|\(.*\)'
+```
+* `[\#\\]` part of line starts with `#` or `\` char (`\` backslash is comment mark in classical FORTH)
+* `.\n` with any 0+ chars ended by LF end of line (Unix)
+* `|` or
+* `\(.*\)` 0+ chars in round braces
