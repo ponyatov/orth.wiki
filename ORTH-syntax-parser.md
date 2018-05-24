@@ -82,3 +82,7 @@ Before we continue with number hell, let's think about an implicit question. _Wh
 For an IDE colorizer we need a length of the number in written form as it was entered in an editor.
 
 For programming language it is more complex. Lexer by design implements _type detection for lexemes_. Number creation from its string representation requires a special method of conversion for every variant of number writing. If user input number char by char, you must analize given `string` and select conversion method depending on input format. And you must check correctness of number writing before converting. Both already done by lexer for us by the most convinient way with regexp usage.
+
+The next step: conversion from string to number. It seems natural to do this directly in lexer rules, and return ready to use object in `token.value`.
+
+To notify [[syntax colorizer]] we'll use user variable to token to return matched string length.
