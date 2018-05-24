@@ -85,4 +85,33 @@ For programming language it is more complex. Lexer by design implements _type de
 
 The next step: conversion from string to number. It seems natural to do this directly in lexer rules, and return ready to use object in `token.value`.
 
-To notify [[syntax colorizer]] we'll use user variable to token to return matched string length.
+To notify [[syntax colorizer]] we'll use **user variable in token** to return matched string length.
+```python
+def t_COMMENT(t):
+    r'[\#\\].*\n|\(.*\)'
+    t.length = len(t.value) ; return t
+```
+
+## numbers
+
+[[OSTH language does not support numbers|no numbers]], but for demo we implement classical set of number types available in Python:
+* integer (with hex and bin variants)
+* floating point (dotted and exponential forms)
+
+Expand lexer types replacing `NUMBER` by required type set:
+```python
+tokens = ['COMMENT',
+          'NUMBER','INT','HEX','BIN',
+          'COMPILER','OPERATOR','WORD']
+```
+First check for floating point number as it has most complex form:
+```python
+## floating point number
+def t_NUMBER(t):
+    r'[\+\-]?[0-9]+\.[0-9]*([eE][\+\-]?[0-9]+)?'
+    t.length = len(t.value)
+    t.value = float(t.value) ; return t
+```
+1. save matched text length in `token.length` for colorizer
+1. convert to floating point `token.value`
+1. return ready token
