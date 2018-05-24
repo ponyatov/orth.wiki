@@ -161,3 +161,16 @@ def t_WORD(t):
     r'[a-zA-Z0-9_]+'
     return t
 ```
+
+### error callback
+
+Lexer will not built without error processing callback:
+```python
+def t_error(t): raise SyntaxError(t)
+```
+
+### finally build a single system-wide FORTH lexer
+```python
+## FORTH lexer
+lexer = lex.lex()
+```
