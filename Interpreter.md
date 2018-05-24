@@ -45,3 +45,4 @@ W['INTERPRET'] = INTERPRET
 ### [[FIND]] `( string:wordname -- callable|value )`
 ### [[EXECUTE]] `( callable -- ...)`
 
+![](https://github.com/ponyatov/orth/blob/master/doc/img/INTERPRET.png)
