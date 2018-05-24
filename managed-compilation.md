@@ -11,4 +11,7 @@ For a first look, it seems to be much simpler just write target program by hands
 
 Managed compilation implemented for some flexible programming language can be the answer. The (meta)language must support full-sized OOP to let us use **inheritable application templates** and helpers, to hide the complexity of pure metaprogramming.
 
-So I choose some sort of FORTH-like language as it can be easily implemented in a few weeks from scratch. It is not classical FORTH, as I target on more high-level model operates on objects. The Factor language has a feel of this. But I implement my own stack Virtual Machine written in Python. I want to mix FORTH simplicity with SmallTalk live object system (and maybe Erlang distributed actor model).
+So I choose some sort of FORTH-like language as it can be easily implemented in a few weeks from scratch. It is not classical FORTH, as I target on more high-level model operates on objects. The Factor language has a feel of this. But I implement my own stack Virtual Machine written in Python. I want to mix 
+* FORTH simplicity and [[concatenetive language]] model with 
+* SmallTalk live object system (and maybe 
+* Erlang distributed actor model).
