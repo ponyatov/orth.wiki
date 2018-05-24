@@ -2,7 +2,7 @@ Any programmers editor must have two minimal functions:
 * syntax coloring
 * language element completion
 
-We will do syntax coloring using [[OSTH syntax parser]] written with [[PLY library]].
+We will do syntax coloring using [[ORTH syntax parser]] written with [[PLY library]].
 ```python
 ## number
 t_NUMBER = r'[\+\-]?[0-9]+(\.[0-9]*)?([eE][\+\-]?[0-9]+)?'
