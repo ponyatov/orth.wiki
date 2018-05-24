@@ -27,7 +27,21 @@ tokens = ['COMMENT','NUMBER','COMPILER','OPERATOR','WORD']
 
 `ply.lex` as original `[f]lex` uses [[regular expressions|regexp]] to define **lexer rules** for every type of token. With PLY every rule can be defined in two forms:
 * string
-* function (ordered rules)
+* function (ordered rules with optional actions)
 
 They differ with such property: _string-defined rules will be applied with an unpredictable order_. In many cases it is important: you will get strange lexer behavior like detecting number in comment body. We'll use here string rules only for code compactness: avoid this in real projects.
 
+Another goodness of **function-defined lexer rules**: they **can do any actions on rule activation**. If you need some light command language (without function definitions), you can implement it right in lexer rules only. In this case you limited with FORTH-like syntax and must use stack for data transfer. Or you can expand parser with `yacc` and do actions in grammar rules in the same way.
+
+As an example of function-defined rule we must implement line counting:
+```python
+def t_newline(t):
+    r'\n+'
+    t.lexer.lineno += len(t.value)
+```
+* `def t_<token>(t):` function signature
+* `t` parameter will be filled with PLY **token** object with a few usable fields see later
+* [[regexp]] rule must be defined in _function docstring_
+* `t.lexer` holds pointer to the whole lexer. _You can dynamically add user variables to lexer_ if you need to transfer data or hold some state between lexer rules (we'll use it for [[string parsing]]).
+* `t.lexer.lineno` predefined field contains current line number. PLY does not count lines automatically, so we need to do it ourselves in this rule.
+* `t.value` contains string was matched by the rule. In this case we'll get a `1+` number of end-of-lines, so in action we jast need to increment line counter by a `value` length
