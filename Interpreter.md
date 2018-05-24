@@ -28,5 +28,5 @@ We will use single [[ORTH syntax parser]]. If you prefer more classical [[WORD]]
     lexer.input(PAD)    # feed source to lexer
 ```
 
-[[Full source|INTEREPRET]]
+[[Full source|INTERPRET]]
 
