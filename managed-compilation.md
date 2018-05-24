@@ -3,3 +3,4 @@ It is some variant of [[Dynamic compilation]], when you have a **compiler in for
 
 The difference is [[cross-compiler]] ability, important in system use for embedded applications development (IoT devices, SmartHome, HobbyPLC,..) based on low-end [[Cortex-M]] microcontrollers. [[Dynamic compilation]] targets on **system self-modification** with JIT speedup, but [[managed compilation]] targets on **cross-compiling**. Resulting object code isolated from the _instrumental system_, and in common case can be built for any _target system_ with arbitrary hardware architecture.
 
+You have full control of compilation process, can generate parts of a specification of target software, have access to all internal data structures of a compiler, and can use the full power of [[metaprogramming]].
