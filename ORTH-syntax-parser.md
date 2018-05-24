@@ -74,3 +74,11 @@ def t_COMMENT(t):
 * `.\n` with any 0+ chars ended by LF end of line (Unix)
 * `|` or
 * `\(.*\)` 0+ chars in round braces
+
+### `token.value` type and numbers
+
+Before we continue with number hell, let's think about an implicit question. _What type should be `token.value` for numbers?_
+
+For an IDE colorizer we need a length of the number in written form as it was entered in an editor.
+
+For programming language it is more complex. Lexer by design implements _type detection for lexemes_. Number creation from its string representation requires a special method of conversion for every variant of number writing. If user input number char by char, you must analize given `string` and select conversion method depending on input format. And you must check correctness of number writing before converting. Both already done by lexer for us by the most convinient way with regexp usage.
