@@ -92,7 +92,7 @@ def t_COMMENT(t):
     t.length = len(t.value) ; return t
 ```
 
-## numbers
+### numbers
 
 [[OSTH language does not support numbers|no numbers]], but for demo we implement classical set of number types available in Python:
 * integer (with hex and bin variants)
@@ -137,4 +137,27 @@ def t_INT(t):
     r'[\+\-]?[0-9]+'
     t.length = len(t.value)
     t.value = int(t.value) ; return t
+```
+
+### compiler words
+
+```python
+def t_COMPILER(t):
+    r'[\:\;]{1}'
+    return t
+```
+
+### operator
+```python
+def t_OPERATOR(t):
+    r'[\<\>\?\=]'
+    return t
+```
+
+### all other variants will be treated as a word name
+
+```python
+def t_WORD(t):
+    r'[a-zA-Z0-9_]+'
+    return t
 ```
