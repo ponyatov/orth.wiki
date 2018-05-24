@@ -21,4 +21,4 @@ def INTERPRET(PAD=''):
 ```
 [[PAD|INTERPRET]] parameter contains `string` with source code must be processed.
 
-We will use single [[FORTH syntax parser]]. If you prefer more classical [[WORD]] lexer implementation, you can do it using [[DFA]] or handcode it with `string` or [[regexp]] operations.
+We will use single [[ORTH syntax parser]]. If you prefer more classical [[WORD]] lexer implementation, you can do it using [[DFA]] or handcode it with `string` or [[regexp]] operations.
