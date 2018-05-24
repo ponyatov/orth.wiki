@@ -2,13 +2,8 @@ Any programmers editor must have two minimal functions:
 * syntax coloring
 * language element completion
 
-We can do syntax coloring 
-* using lexer written with [PLY library](http://www.dabeaz.com/ply/ply.html), and 
+We will do syntax coloring using [[OSTH syntax parser]] written with [[PLY library]].
 ```python
-import ply.lex as lex
-
-## colorizer token types
-tokens = ['ANY','COMMENT','NUMBER','COMPILER']
 
 ## ignore spaces
 t_ignore = ' \t\r\n'
