@@ -1,5 +1,4 @@
-# `INTERPRET ( -- )`
-## Interpreter
+# Interpreter
 
 is a component let us
 * pass commands to the system
@@ -29,15 +28,5 @@ We will use single [[ORTH syntax parser]]. If you prefer more classical [[WORD]]
     lexer.input(PAD)    # feed source to lexer
 ```
 
-
-```python
-def INTERPRET(PAD=''):
-    lexer.input(PAD)        # feed source to lexer
-    while True:             # infty interpreter loop
-        if not WORD(): break# end of source
-        FIND()              # lookup in vocabulary
-        EXECUTE()           # execute found object
-    wnMain.onUpdate(None)   # update GUI (stack, vocabulary,..)
-W['INTERPRET'] = INTERPRET
-```
+[[Full source|INTEREPRET]]
 
