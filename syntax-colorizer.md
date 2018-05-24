@@ -4,12 +4,6 @@ Any programmers editor must have two minimal functions:
 
 We will do syntax coloring using [[OSTH syntax parser]] written with [[PLY library]].
 ```python
-
-## ignore spaces
-t_ignore = ' \t\r\n'
-
-## comment
-t_COMMENT = r'[\#\\].*\n|\(.*\)'
 ## number
 t_NUMBER = r'[\+\-]?[0-9]+(\.[0-9]*)?([eE][\+\-]?[0-9]+)?'
 ## word name or undefined
