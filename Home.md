@@ -27,5 +27,4 @@ We will follow some tiny steps in just a light smears, you can select details an
 1. [[GUI]] to make a system more friendly
 1. [[FORTH]]-like script interpreter
 1. [[Persistent image storage]] to let you save your progress between work sessions
-
-
+1. [[LLVM]] [[managed compilation]]
