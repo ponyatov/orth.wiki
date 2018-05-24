@@ -108,10 +108,33 @@ First check for floating point number as it has most complex form:
 ```python
 ## floating point number
 def t_NUMBER(t):
-    r'[\+\-]?[0-9]+\.[0-9]*([eE][\+\-]?[0-9]+)?'
+    r'[\+\-]?[0-9]*\.[0-9]+([eE][\+\-]?[0-9]+)?'
     t.length = len(t.value)
     t.value = float(t.value) ; return t
 ```
 1. save matched text length in `token.length` for colorizer
 1. convert to floating point `token.value`
 1. return ready token
+
+Hex/Bin integers frequently used in embedded:
+```python
+## hex number
+def t_HEX(t):
+    r'0x[0-9A-Fa-f]+'
+    t.length = len(t.value)
+    t.value = int(t.value[2:],0x10) ; return t
+```
+```python
+## bin number
+def t_BIN(t):
+    r'0b[01]+'
+    t.length = len(t.value)
+    t.value = int(t.value[2:],0x02) ; return t
+```
+And finally glorious integer:
+```python
+def t_INT(t):
+    r'[\+\-]?[0-9]+'
+    t.length = len(t.value)
+    t.value = int(t.value) ; return t
+```
