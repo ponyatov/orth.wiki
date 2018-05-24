@@ -8,7 +8,7 @@ But you will be limited by C-like language model: functions, variables, object m
 
 Do you really need a **compiler**?
 
-I now experimenting with _**metaprogramming**_: it is about you write (meta)programs which write parts of another (target) program.
+I now experimenting with [[metaprogramming]]: it is about you write (meta)programs which write parts of another (target) program.
 
 As an example, you can use a high-level language (I prefer Python) with rich OOP (its a key feature for my idea), and write code generation (C/C++ sources) or LLVM. I call it **managed compilation** (in case of LLVM used as backend).
 
