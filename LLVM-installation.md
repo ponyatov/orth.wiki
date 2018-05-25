@@ -49,10 +49,13 @@ $ cmake ~/LLVM/llvm-6.0.0.src \
 	-DCMAKE_INSTALL_PREFIX=$HOME/tmp/LLVM \
 	-DLLVM_ENABLE_PIC=ON \
 	-DLLVM_ENABLE_LTO=Full \
+$ make && make install
+```
+```
+# ARM (not works yet)
 	-DCMAKE_CROSSCOMPILING=True \
 	-DLLVM_DEFAULT_TARGET_TRIPLE=arm-none-eabi \
 	-DLLVM_TARGET_ARCH=host \
 	-DLLVM_TARGETS_TO_BUILD="ARM;X86" \
-
 	-DCMAKE_SYSROOT=$HOME/tmp/LLVM/sysroot \
 ```
