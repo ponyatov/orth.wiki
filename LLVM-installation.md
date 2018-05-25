@@ -52,7 +52,7 @@ $ cmake ~/LLVM/llvm-6.0.0.src \
 	-DCMAKE_CROSSCOMPILING=True \
 	-DLLVM_DEFAULT_TARGET_TRIPLE=arm-none-eabi \
 	-DLLVM_TARGET_ARCH=host \
-	-DCMAKE_SYSROOT=$HOME/tmp/LLVM/sysroot \
 	-DLLVM_TARGETS_TO_BUILD="ARM;X86" \
 
+	-DCMAKE_SYSROOT=$HOME/tmp/LLVM/sysroot \
 ```
