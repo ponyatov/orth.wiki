@@ -47,12 +47,15 @@ $ rm -rf ~/LLVM/build ; mkdir ~/LLVM/build ; cd ~/LLVM/build
 $ cmake ~/LLVM/llvm-6.0.0.src \
 	-DCMAKE_BUILD_TYPE=Release \
 	-DCMAKE_INSTALL_PREFIX=$HOME/tmp/LLVM \
-	-DLLVM_ENABLE_PIC=ON \
-	-DLLVM_ENABLE_LTO=Full \
 $ make && make install
 ```
+Gives build error:
 ```
-# ARM (not works yet)
+	-DLLVM_ENABLE_PIC=ON \
+	-DLLVM_ENABLE_LTO=Full \
+```
+ARM options (not works yet)
+```
 	-DCMAKE_CROSSCOMPILING=True \
 	-DLLVM_DEFAULT_TARGET_TRIPLE=arm-none-eabi \
 	-DLLVM_TARGET_ARCH=host \
