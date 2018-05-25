@@ -30,7 +30,7 @@ $ mv compiler-rt-6.0.0.src compiler-rt
 
 ### optional
 * lld (linker)
-* lldb (debugger)
+* lldb (debugger, better C++ support)
 * libcxx/libcxxabi (C++11 Standard Library Support)
 * linunwind (for platforms that do not have a system HP unwinder)
 * openmp (parallel)
@@ -44,4 +44,10 @@ $ mv compiler-rt-6.0.0.src compiler-rt
 
 ```shell
 $ rm -rf ~/LLVM/build ; mkdir ~/LLVM/build ; cd ~/LLVM/build
+$ cmake ~/LLVM/llvm-6.0.0.src \
+	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX=$HOME/tmp/LLVM \
+	-DLLVM_ENABLE_PIC=ON \
+	-DLLVM_TARGETS_TO_BUILD="ARM;X86" \
+
 ```
